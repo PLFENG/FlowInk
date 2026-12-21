@@ -234,6 +234,7 @@ async function verify() {
   assert.match(css, /\.desktop-shell main\s*\{\s*inset: var\(--titlebar-height\) 0 0;/)
   assert.match(css, /\.desktop-shell header\s*\{\s*top: calc\(var\(--titlebar-height\) \+ 18px\);/)
   assert.match(renderer, /if \(window\.flowDesktop\) document\.body\.classList\.add\('desktop-shell'\)/)
+  assert.ok(renderer.includes('桌面版 ' + pkg.version + '\\n'), 'About dialog version follows package.json')
   await verifyPackagedLifecycle()
   await verifyDevelopmentAndSingleInstance()
   console.log('OK · embedded backend, unified custom title bar, tray menu, hide-to-tray, restore, second-instance, real quit, icon sizes and packaging config')

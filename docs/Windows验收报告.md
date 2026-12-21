@@ -1,4 +1,6 @@
-# 迹绘 FlowInk 1.0.0 · Windows x64 实机验收报告
+# 迹绘 FlowInk 1.0.0 · Windows x64 实机验收报告（版本归档）
+
+> 本文件归档 2026-12-21 的 v1.0.0 打包、图标、壳层、安装与卸载验收，与 GitHub Release `v1.0.0` 对应。新增 Mermaid Markdown 导入导出的 v1.1.0 结果见 [Windows 实机验收报告 · v1.1.0](Windows验收报告-v1.1.0.md)。
 
 - 验收日期：2026-12-21（Asia/Shanghai）
 - 验收对象：内嵌后端的 Electron 桌面壳、安装版、便携版、自定义标题栏与四种图标位置

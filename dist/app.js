@@ -1596,19 +1596,7 @@ async function download(blob, ext) {
   setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 function mermaid() {
-  const ids = new Map(),
-    lines = ['flowchart LR'],
-    esc = (s) => s.replace(/[^\p{L}\p{N} _，。？！、]/gu, (ch) => '#' + ch.codePointAt(0) + ';')
-  for (let o of doc.items.filter(node)) {
-    let n = 'N' + ids.size
-    ids.set(o.id, n)
-    let [l, r] = { rect: ['[', ']'], diamond: ['{', '}'], pill: ['([', '])'] }[o.t]
-    lines.push('  ' + n + l + '"' + esc(o.l) + '"' + r)
-  }
-  for (let o of doc.items)
-    if (o.t === 'link' && ids.has(o.a) && ids.has(o.b))
-      lines.push('  ' + ids.get(o.a) + ' -->' + (o.l ? '|"' + esc(o.l) + '"|' : '') + ' ' + ids.get(o.b))
-  return ids.size ? lines.join('\n') : ''
+  return FlowMermaid.toMermaid(doc)
 }
 function encode(s) {
   let a = new TextEncoder().encode(s),
@@ -1617,16 +1605,7 @@ function encode(s) {
   return btoa(out)
 }
 function markdown() {
-  const fence = String.fromCharCode(96).repeat(3),
-    flow = mermaid(),
-    picture = snapshot(1.5).toDataURL('image/png')
-  let out = '# ' + doc.name.replace(/[<>]/g, '') + '\n\n![画布全图](' + picture + ')\n\n'
-  if (flow) out += '## 节点关系\n\n' + fence + 'mermaid\n' + flow + '\n' + fence + '\n\n'
-  out +=
-    '> 在迹绘中打开本文件可恢复画布。请保留下方的画布数据。\n\n<!--flowink-v1:' +
-    encode(JSON.stringify(doc)) +
-    '-->\n'
-  return out
+  return FlowMermaid.toMarkdown(doc, encode(JSON.stringify(doc)))
 }
 function exportMD() {
   if (!doc.items.length) return toast('画布还是空的，先画点内容吧')
@@ -1716,20 +1695,36 @@ function validate(a) {
   for (let o of a.items) if (o.t === 'link' && [o.a, o.b].some((v) => v !== null && !refs.has(v))) fail()
   return a
 }
-function parseMD(text) {
+function parseMD(text, fileName = '') {
   let m = text.match(/<!--flowink-v1:([A-Za-z0-9+/=]+)-->/)
-  if (!m) throw Error('请选择用迹绘导出的 Markdown 文件')
+  if (m)
+    return validate(
+      JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0)))),
+    )
+  const graph = FlowMermaid.parse(text),
+    name = FlowMermaid.markdownName(text, fileName),
+    ratio = W && H ? clamp(W / H, 0.8, 2.4) : 1.65
   return validate(
-    JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0)))),
+    FlowMermaid.buildDocument(graph, name, {
+      id,
+      measure: (s, n, b) => tw(s, n, b),
+      labelWidth: (s) => tw(s, 14, 550),
+      ratio,
+    }),
   )
 }
 async function loadFile(file) {
   if (!file) return
   if (file.size > 64 * 1024 * 1024) return toast('文件超过 64 MB，请选择较小文件')
   try {
-    openDoc(parseMD(await file.text()))
+    openDoc(parseMD(await file.text(), file.name))
   } catch (e) {
-    toast(e.message.startsWith('请') ? e.message : '画布数据无效，当前画布已保留')
+    const message = String(e?.message || '')
+    toast(
+      message.startsWith('请') || message.startsWith('导入失败')
+        ? message
+        : '画布数据无效，当前画布已保留',
+    )
   }
 }
 $('open').onclick = () => $('upload').click()

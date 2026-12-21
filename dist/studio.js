@@ -119,7 +119,7 @@ $('about').onclick = () =>
     '迹绘  FlowInk',
     null,
     null,
-    '桌面版 1.0.0\n自由手绘、键盘建图与自动布局。\n\n草稿保存在本机，可导出可编辑的 Markdown 和 PNG 图片。按 Ctrl + K 查找节点或操作。',
+    '桌面版 1.1.0\n自由手绘、键盘建图与自动布局。\n\n草稿保存在本机，可导入 Mermaid Markdown，并导出含可编辑画布的 Markdown 或 PNG 图片。按 Ctrl + K 查找节点或操作。',
     '知道了',
   )
 function jump(n) {

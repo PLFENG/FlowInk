@@ -6,7 +6,7 @@ const read = p => fs.readFileSync(p,'utf8')
 const html=read('dist/index.html')
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
 asserts.equal(ids.length,new Set(ids).size)
-const files=['dist/arrange.js','dist/app.js','dist/studio.js']
+const files=['dist/arrange.js','dist/mermaid.js','dist/app.js','dist/studio.js']
 for(const file of [...files,'desktop/main.cjs','desktop/preload.cjs'])new vm.Script(read(file),{filename:file})
 const code=files.map(read).join('\n;\n')
 new vm.Script(code)
@@ -43,3 +43,4 @@ console.log('OK · syntax, element IDs, icon, cycle, final output, node spacing,
 
 require('./save.cjs')
 require('./shell.cjs')
+require('./mermaid.cjs')

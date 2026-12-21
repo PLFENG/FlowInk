@@ -12,7 +12,7 @@ let page = load('index.html')
     hashes.push("'sha256-"+crypto.createHash('sha256').update(code).digest('base64')+"'")
     return '<script>'+code+'</script>'
  })
-if(hashes.length!==3)throw Error('Missing scripts')
+if(hashes.length!==4)throw Error('Missing or unexpected scripts')
 page=page.replace("script-src 'self'","script-src "+hashes.join(' '))
 fs.writeFileSync('FlowInk-Preview.html',page)
 console.log('FlowInk-Preview.html generated')
