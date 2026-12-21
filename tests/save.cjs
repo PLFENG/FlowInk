@@ -7,15 +7,15 @@ const root=path.resolve('desktop')
 const frame={url:require('node:url').pathToFileURL(path.resolve('dist/index.html')).href}
 let result={canceled:true},handler
 const fake={
- app:{requestSingleInstanceLock:()=>true,on(){},whenReady(){return Promise.resolve()},getPath:()=>temp,isPackaged:true},
- Menu:{setApplicationMenu(){}},nativeTheme:{},
+ app:{requestSingleInstanceLock:()=>true,on(){},whenReady(){return Promise.resolve()},getPath:()=>temp,isPackaged:true,isReady:()=>true,setAppUserModelId(){},quit(){}},
+ Menu:{setApplicationMenu(){},buildFromTemplate:template=>template},nativeTheme:{},Tray:class{setToolTip(){}on(){}setContextMenu(){}},
  session:{defaultSession:{setPermissionRequestHandler(){},setPermissionCheckHandler(){}}},
  ipcMain:{handle(c,fn){assert.equal(c,'flowink:save');handler=fn}},
- BrowserWindow:class{webContents={setWindowOpenHandler(){},on(){},mainFrame:frame};once(){}on(){}loadFile(){return Promise.resolve()}},
+ BrowserWindow:class{webContents={setWindowOpenHandler(){},on(){},mainFrame:frame};once(){}on(){}loadFile(){return Promise.resolve()}setSkipTaskbar(){}isDestroyed(){return false}isVisible(){return true}show(){}focus(){}hide(){}restore(){}isMinimized(){return false}},
  dialog:{showSaveDialog:async()=>result}
 }
 vm.runInNewContext(fs.readFileSync('desktop/main.cjs','utf8'),{
- require:m=>m==='electron'?fake:require(m),__dirname:root,Buffer,ArrayBuffer
+ require:m=>m==='electron'?fake:require(m),__dirname:root,Buffer,ArrayBuffer,process:{platform:'win32',resourcesPath:temp}
 })
 async function verify(){
  await Promise.resolve()

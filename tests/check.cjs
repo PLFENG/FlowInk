@@ -42,3 +42,4 @@ asserts.equal(fs.readFileSync('build/flowink.ico').readUInt16LE(2),1)
 console.log('OK · syntax, element IDs, icon, cycle, final output, node spacing, route clearance and immutable input')
 
 require('./save.cjs')
+require('./shell.cjs')

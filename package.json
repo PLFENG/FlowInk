@@ -27,6 +27,12 @@
       "desktop/*.cjs",
       "package.json"
     ],
+    "extraResources": [
+      {
+        "from": "build/flowink.ico",
+        "to": "icons/flowink.ico"
+      }
+    ],
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -43,8 +49,13 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "FlowInk-${version}-Setup-${arch}.${ext}",
       "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "迹绘 FlowInk",
+      "installerIcon": "build/flowink.ico",
+      "uninstallerIcon": "build/flowink.ico",
+      "installerHeaderIcon": "build/flowink.ico",
+      "artifactName": "FlowInk-${version}-Setup-${arch}.${ext}",
       "deleteAppDataOnUninstall": false
     },
     "portable": {

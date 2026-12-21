@@ -1,4 +1,5 @@
 'use strict'
+if (window.flowDesktop) document.body.classList.add('desktop-shell')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 let still = false,
   transition = null,
