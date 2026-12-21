@@ -1,0 +1,54 @@
+{
+  "name": "flowink-desktop",
+  "productName": "迹绘 FlowInk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "迹绘 · 支持键盘建图、手绘与自动布局的本地流程画布",
+  "main": "desktop/main.cjs",
+  "author": "FlowInk",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/check.cjs",
+    "dist:win": "npm test && electron-builder --win nsis portable --x64 --publish never",
+    "unpacked": "electron-builder --win --dir --x64 --publish never",
+    "preview": "node tests/bundle.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "studio.flowink.desktop",
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "dist/**/*",
+      "desktop/*.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "executableName": "FlowInk",
+      "icon": "build/flowink.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "FlowInk-${version}-Setup-${arch}.${ext}",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "FlowInk-${version}-Portable-${arch}.${ext}"
+    }
+  }
+}
